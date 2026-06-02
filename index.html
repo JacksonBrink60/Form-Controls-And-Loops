@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="myForm">
+        <select id="student" aria-placeholder="Hi">
+            <option value="Logan">Logan</option>
+            <option value="TJ">TJ</option>
+            <option value="Kerry">Kerry</option>
+            <option value="Josh">Josh</option>
+            <option value="Bryan">Bryan</option>
+            <option value="Jackson">Jackson</option>
+        </select>
+        <label for="isEmployed">
+            <input type="checkbox" name="isEmployed" id="isEmployed">
+            Is Employed
+        </label>
+        <button>Submit</button>
+    </form>
+    <p id="message"></p>
+    <script>
+        const message = document.getElementById("message");
+        const form = document.querySelector("#myForm");
+        const studentSelect = document.querySelectorAll("select")[0];
+        const employed = document.getElementsByTagName("input")[0];
+
+        //handle form submit
+        form.addEventListener("submit", (e)=>{
+            e.preventDefault();
+            let data = new FormData(form)
+            //get the value from the select
+            let selectedValue = studentSelect.value;
+            let employedVal = data.get("isEmployed")
+            let msg = ""
+            /*if (employedVal) {
+                msg = "is employed"
+            } else {
+                msg = "just got fired"
+            }*/
+            msg = employedVal ? "is employed": "needs a job"
+            message.innerText = `${selectedValue} ${msg}` //like f"{}"
+        })
+    </script>
+</body>
+</html>
